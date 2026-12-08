@@ -1,0 +1,137 @@
+/* El plano de procesos: papel de modelador (verde grisáceo, con la grilla del lienzo BPMN) y tinta pizarra.
+   Cada unidad es un carril (swimlane) con su color: cobalto para los sistemas, verde agua para las organizaciones,
+   ciruela para la estructura y oliva para los procesos. La caléndula es el token: marca solo lo que está
+   "pasando" (la tarea activa, el paso actual). El verde y el rojo son los del evento de inicio y de fin de BPMN,
+   y se usan también para acierto y error.
+   Schibsted Grotesk para títulos e interfaz (firme, de cartel de oficina); Atkinson Hyperlegible Next para leer. */
+:root {
+  --papel: #eef2ee;
+  --papel-2: #e1e8e2;
+  --superficie: #ffffff;
+  --tinta: #1c2830;
+  --tinta-suave: #55636b;
+  --cuadricula: #dbe3dc;
+  --linea: #c3cfc6;
+  --cobalto: #3346a8;
+  --cobalto-tenue: #e2e6f8;
+  --agua: #0e7468;
+  --agua-tenue: #d9efea;
+  --ciruela: #8a3878;
+  --ciruela-tenue: #f3e2ee;
+  --oliva: #5b6f12;
+  --oliva-tenue: #e9efd2;
+  --pizarra: #2b5566;
+  --pizarra-tenue: #dde9ed;
+  --token: #e6a01a;
+  --token-tenue: #fbeccb;
+  --ok: #1d7a43;
+  --ok-tenue: #dff1e5;
+  --error: #c2312a;
+  --error-tenue: #fae3e1;
+  --eje: var(--cobalto);
+  --eje-tenue: var(--cobalto-tenue);
+  /* alias que usan las piezas heredadas de las guías hermanas */
+  --plantilla: var(--cobalto);
+  --resaltador: var(--token);
+  --resaltador-tenue: var(--token-tenue);
+  --cod-fondo: var(--superficie);
+  --f-codigo: ui-monospace, 'Cascadia Mono', monospace;
+
+  --f-titulo: 'Schibsted Grotesk', system-ui, sans-serif;
+  --f-ui: 'Schibsted Grotesk', system-ui, sans-serif;
+  --f-texto: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  /* Escala modular 1.25 sobre 17 px */
+  --t--1: 0.875rem;
+  --t-0: 1.0625rem;
+  --t-1: 1.33rem;
+  --t-2: 1.66rem;
+  --t-3: 2.07rem;
+  --t-4: clamp(2.1rem, 7vw, 2.6rem);
+  --t-5: clamp(2.6rem, 9.5vw, 5.2rem);
+
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+
+  /* Radios con jerarquía: las tareas BPMN son rectángulos redondeados; los contenedores, casi rectos */
+  --r-chico: 6px;
+  --r-medio: 10px;
+  --r-tarea: 12px;
+  --medida: 68ch;
+  --gutter: 16px;
+  --barra: 56px;
+  --dock: 64px;
+  --lateral: 300px;
+  color-scheme: light;
+}
+
+[data-unidad='1'] { --eje: var(--cobalto); --eje-tenue: var(--cobalto-tenue); }
+[data-unidad='2'] { --eje: var(--agua); --eje-tenue: var(--agua-tenue); }
+[data-unidad='3'] { --eje: var(--ciruela); --eje-tenue: var(--ciruela-tenue); }
+[data-unidad='4'] { --eje: var(--oliva); --eje-tenue: var(--oliva-tenue); }
+[data-unidad='5'] { --eje: var(--pizarra); --eje-tenue: var(--pizarra-tenue); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --papel: #121a1f;
+    --papel-2: #1a242a;
+    --superficie: #1e2b32;
+    --tinta: #e8eeea;
+    --tinta-suave: #a2b1ab;
+    --cuadricula: #1c272d;
+    --linea: #33454d;
+    --cobalto: #9fb0ff;
+    --cobalto-tenue: #232c52;
+    --agua: #6fd6c4;
+    --agua-tenue: #143a35;
+    --ciruela: #e7a2d6;
+    --ciruela-tenue: #3c1f37;
+    --oliva: #c6dd6e;
+    --oliva-tenue: #2c3314;
+    --pizarra: #8cc4d8;
+    --pizarra-tenue: #183139;
+    --token: #f3bd4a;
+    --token-tenue: #463610;
+    --ok: #8fdca6;
+    --ok-tenue: #173a25;
+    --error: #ff8f86;
+    --error-tenue: #47201d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --papel: #121a1f;
+  --papel-2: #1a242a;
+  --superficie: #1e2b32;
+  --tinta: #e8eeea;
+  --tinta-suave: #a2b1ab;
+  --cuadricula: #1c272d;
+  --linea: #33454d;
+  --cobalto: #9fb0ff;
+  --cobalto-tenue: #232c52;
+  --agua: #6fd6c4;
+  --agua-tenue: #143a35;
+  --ciruela: #e7a2d6;
+  --ciruela-tenue: #3c1f37;
+  --oliva: #c6dd6e;
+  --oliva-tenue: #2c3314;
+  --pizarra: #8cc4d8;
+  --pizarra-tenue: #183139;
+    --token: #f3bd4a;
+  --token-tenue: #463610;
+  --ok: #8fdca6;
+  --ok-tenue: #173a25;
+  --error: #ff8f86;
+  --error-tenue: #47201d;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --t-0: 1.125rem; }
+}
